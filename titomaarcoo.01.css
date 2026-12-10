@@ -1,0 +1,98 @@
+/**
+ * @name titomaarcoo.01
+ * @author titomaarcoo
+ * @version 2.0.0
+ * @description Atardecer dorado con GIF de Naruto. Usa NotAnotherAnimeTheme como base para las columnas.
+ */
+
+@import url(https://puckzxz.github.io/NotAnotherAnimeTheme/build/v3/naat.v3.css);
+
+/* Letra cursiva (Google Fonts): Kaushan Script, solo para los nombres */
+@import url("https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap");
+
+:root {
+  /* Tu foto de fondo (GitHub). Tiene que acabar en .jpg o .png */
+  --theme-background-image: url(https://raw.githubusercontent.com/titomaarcoo/titomaarcoo/main/image.jpg);
+
+  /* Color principal: el dorado del sol de tu foto */
+  --main-theme-color: rgb(242, 185, 92);
+
+  /* Cuanto tapa a la foto: 0 = foto nitida, 1 = negro. Prueba entre 0.4 y 0.8 */
+  --theme-transparency: rgba(0, 0, 0, 0.6);
+
+  /* Tu GIF de Naruto en el icono de inicio */
+  --home-icon-image: url(https://raw.githubusercontent.com/titomaarcoo/titomaarcoo-naruto/main/IMG_0683.gif);
+  --home-icon-image-position: center center;
+  --home-icon-image-zoom: 100%;
+
+  /* Columnas de servidores: 62px = 1 columna, 126px = 2, 184px = 3, 242px = 4 */
+  --server-listing-width: 126px;
+
+  /* Dorado en el resto de detalles */
+  --category-hover-color: rgb(246, 213, 142);
+  --unread-server-animation: none;
+  --add-discover-icon-color: #f2b95c;
+  --member-listing-role-color: var(--main-theme-color);
+  --unread-text-channel-bubble-color: var(--main-theme-color);
+  --mention-color: rgba(242, 185, 92, 0.08);
+  --mention-sider: rgba(242, 185, 92, 1);
+  --mention-hover-color: rgba(242, 185, 92, 0.14);
+}
+
+/* Fondo a pantalla completa.
+   Tamano: "cover" llena toda la pantalla pero recorta arriba o abajo (tu foto es vertical).
+           "100% 100%" llena la pantalla y se ve entera, pero estirada.
+           "contain" la muestra entera sin estirar, pero con bandas oscuras a los lados.
+   Posicion: "center 30%" deja el sol a la vista. Mas bajo (10%) = mas cielo, mas alto (60%) = mas suelo. */
+html,
+body,
+#app-mount {
+  background-image: var(--theme-background-image) !important;
+  background-position: center 30% !important;
+  background-size: cover !important;
+  background-color: #14161c !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Botones e iconos de la lista (Amigos, Nitro, Tienda, Misiones) en dorado */
+[class*="linkButton_"],
+[class*="linkButton_"] [class*="name_"],
+[class*="linkButton_"] svg {
+  color: #f2b95c !important;
+}
+
+[class*="privateChannelsHeaderContainer_"] svg,
+[class*="privateChannelsHeaderContainer_"] [class*="headerText_"] {
+  color: #f2b95c !important;
+}
+
+/* Conversaciones en dorado y con letra exotica.
+   Para cambiar la letra, cambia el nombre en estas dos lineas (y en el @import de arriba).
+   Otras que quedan bien: "Pirata One", "Metal Mania", "UnifrakturCook", "MedievalSharp", "Orbitron", "Cinzel Decorative". */
+:root {
+  --fuente-nombres: "Kaushan Script", cursive;
+}
+
+/* Lista de conversaciones (mensajes directos) */
+[class*="privateChannels_"] [class*="name_"],
+[class*="privateChannels_"] [class*="nameAndDecorators_"],
+[class*="privateChannels_"] [class*="channel_"] [class*="content_"] {
+  color: #f2b95c !important;
+  font-family: var(--fuente-nombres) !important;
+  font-weight: 400 !important;
+}
+
+/* Nombres de usuario dentro del chat */
+[class*="messageListItem_"] [class*="username_"],
+[class*="chat_"] [class*="username_"] {
+  color: #f2b95c !important;
+  font-family: var(--fuente-nombres) !important;
+  font-weight: 400 !important;
+}
+
+/* Texto de los mensajes: dorado mas claro, con la letra normal de Discord para que se lea bien */
+[class*="messageContent_"],
+[class*="markup_"] {
+  color: #f6d58e !important;
+}
